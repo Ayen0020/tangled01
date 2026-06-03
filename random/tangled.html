@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tangled 🎞️ — make something they'll keep forever</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --dusty-blue: #b8c9d9;
+    --soft-blue: #d4e4f0;
+    --muted-sage: #c8d5c0;
+    --blush: #e8c4b8;
+    --tape-beige: #e8ddd0;
+    --tape-brown: #c4a882;
+    --tape-dark: #2c2018;
+    --ink: #1a1410;
+    --soft-ink: #4a3f35;
+    --ghost: rgba(255,255,255,0.6);
+    --shadow: rgba(44, 32, 24, 0.12);
+    --accent-gold: #c8a96e;
+    --floral-blue: #7a9eb8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── LANDING PAGE ── */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    background: linear-gradient(160deg, #f0ebe0 0%, #e8dfd2 40%, #dde8f0 100%);
+  }
+
+  .landing-tape {
+    width: 280px;
+    height: 175px;
+    background: var(--tape-beige);
+    border-radius: 10px;
+    border: 2.5px solid var(--tape-brown);
+    position: relative;
+    margin-bottom: 40px;
+    box-shadow: 0 20px 60px var(--shadow), 0 4px 12px rgba(0,0,0,0.08);
+    animation: floatTape 4s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  @keyframes floatTape {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
+  }
+
+  .tape-window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 80px;
+    background: rgba(44, 32, 24, 0.08);
+    border-radius: 6px;
+    border: 1.5px solid var(--tape-brown);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+  }
+
+  .reel {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--tape-brown);
+    position: relative;
+    animation: spin 3s linear infinite;
+    background: var(--tape-beige);
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .reel::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background: var(--tape-brown);
+    border-radius: 50%;
+  }
+
+  .reel-spoke {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.5px;
+    height: 16px;
+    background: var(--tape-brown);
+    transform-origin: bottom center;
+    opacity: 0.7;
+  }
+
+  .tape-label {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--tape-brown);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .tape-sticker {
+    position: absolute;
+    font-size: 22px;
+    animation: sticker-float 3s ease-in-out infinite;
+  }
+  .tape-sticker:nth-child(1) { top: 8px; right: 12px; animation-delay: 0.3s; }
+  .tape-sticker:nth-child(2) { top: 10px; left: 16px; animation-delay: 0.8s; }
+
+  @keyframes sticker-float {
+    0%, 100% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(5deg) scale(1.1); }
+  }
+
+  .landing-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(42px, 8vw, 68px);
+    color: var(--ink);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .landing-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--soft-ink);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 48px;
+    opacity: 0.7;
+  }
+
+  .btn-start {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 18px 52px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-start::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--accent-gold);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  .btn-start:hover::before { transform: translateX(0); }
+  .btn-start span { position: relative; z-index: 1; }
+  .btn-start:hover { color: var(--ink); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+  /* ── STEPS SHELL ── */
+  #app {
+    display: none;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #eee8dc 0%, #e2d8ca 30%, #d8e6f0 100%);
+    position: relative;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--tape-brown), var(--accent-gold));
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 999;
+  }
+
+  /* Header */
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 40px 0;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .app-logo {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--soft-ink);
+    cursor: pointer;
+  }
+
+  .step-indicators {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .step-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tape-brown);
+    opacity: 0.25;
+    transition: all 0.4s ease;
+    cursor: pointer;
+  }
+
+  .step-dot.active { opacity: 1; transform: scale(1.3); }
+  .step-dot.done { opacity: 0.6; background: var(--accent-gold); }
+
+  /* Step pages */
+  .step-page {
+    display: none;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 36px 24px 80px;
+    animation: stepIn 0.5s ease both;
+  }
+
+  .step-page.active { display: block; }
+
+  @keyframes stepIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--tape-brown);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .step-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(28px, 5vw, 42px);
+    color: var(--ink);
+    margin-bottom: 36px;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+
+  /* Tape preview */
+  .tape-preview {
+    width: 100%;
+    max-width: 440px;
+    height: 200px;
+    margin: 0 auto 36px;
+    display: block;
+    position: relative;
+  }
+
+  .tape-body {
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    border: 2.5px solid var(--tape-brown);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    box-shadow: 0 12px 40px var(--shadow);
+  }
+
+  .tape-bg {
+    width: 100%;
+    height: 100%;
+    transition: background 0.5s ease;
+  }
+
+  .tape-window-preview {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75%;
+    height: 68%;
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    border: 1.5px solid rgba(196, 168, 130, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    backdrop-filter: blur(2px);
+  }
+
+  .reel-small {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--tape-brown);
+    background: rgba(255,255,255,0.3);
+    position: relative;
+    animation: spin 3s linear infinite;
+  }
+
+  .reel-small::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: var(--tape-brown);
+    border-radius: 50%;
+  }
+
+  .reel-small.right-reel { animation-direction: reverse; }
+
+  .tape-label-preview {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--tape-dark);
+    text-align: center;
+    opacity: 0.8;
+    max-width: 100px;
+    line-height: 1.4;
+  }
+
+  .stickers-display {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    font-size: 24px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  }
+
+  /* ── STEP 1: DESIGN ── */
+  .design-section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--soft-ink);
+    opacity: 0.6;
+    margin: 28px 0 12px;
+  }
+
+  .color-palette {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .color-swatch {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .color-swatch:hover { transform: scale(1.15); }
+  .color-swatch.selected { border-color: var(--ink); box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--ink); }
+
+  .sticker-grid {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .sticker-option {
+    width: 58px;
+    height: 58px;
+    background: var(--warm-white);
+    border-radius: 12px;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 10px var(--shadow);
+  }
+
+  .sticker-option:hover { transform: scale(1.1) rotate(5deg); border-color: var(--accent-gold); }
+  .sticker-option.selected { border-color: var(--tape-brown); background: var(--tape-beige); transform: scale(1.05); }
+
+  .tape-name-input {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--warm-white);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--ink);
+    transition: border-color 0.3s;
+    box-shadow: 0 3px 10px var(--shadow);
+    outline: none;
+  }
+
+  .tape-name-input:focus { border-color: var(--accent-gold); }
+  .tape-name-input::placeholder { color: var(--soft-ink); opacity: 0.4; }
+
+  /* ── STEP 2: SONGS ── */
+  .search-box {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--soft-ink);
+    opacity: 0.5;
+    font-size: 16px;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 15px 18px 15px 46px;
+    background: var(--warm-white);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.3s;
+    box-shadow: 0 4px 14px var(--shadow);
+  }
+
+  .search-input:focus { border-color: var(--accent-gold); }
+
+  .search-results {
+    background: var(--warm-white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px var(--shadow);
+    max-height: 280px;
+    overflow-y: auto;
+    display: none;
+  }
+
+  .search-results.visible { display: block; }
+
+  .search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid rgba(196, 168, 130, 0.15);
+  }
+
+  .search-result-item:hover { background: rgba(200, 169, 110, 0.1); }
+
+  .result-art {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--dusty-blue), var(--blush));
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    overflow: hidden;
+  }
+
+  .result-art img { width: 100%; height: 100%; object-fit: cover; }
+
+  .result-info { flex: 1; min-width: 0; }
+  .result-title { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .result-artist { font-size: 10px; color: var(--soft-ink); opacity: 0.7; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .result-add-btn {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .result-add-btn:hover { background: var(--accent-gold); color: var(--ink); }
+
+  /* Song list */
+  .song-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .song-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background: var(--warm-white);
+    border-radius: 10px;
+    box-shadow: 0 3px 10px var(--shadow);
+    transition: all 0.3s ease;
+    animation: songIn 0.4s ease both;
+  }
+
+  @keyframes songIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .song-item:hover { box-shadow: 0 6px 20px var(--shadow); transform: translateX(3px); }
+
+  .song-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--soft-ink);
+    opacity: 0.4;
+    width: 16px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .song-art {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, var(--dusty-blue), var(--muted-sage));
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .song-art img { width: 100%; height: 100%; object-fit: cover; }
+
+  .song-info { flex: 1; min-width: 0; }
+  .song-title { font-size: 12px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .song-artist { font-size: 10px; color: var(--soft-ink); opacity: 0.6; margin-top: 2px; }
+
+  .song-play-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--soft-ink);
+    font-size: 18px;
+    transition: all 0.2s;
+    opacity: 0.5;
+    padding: 4px 8px;
+  }
+  .song-play-btn:hover { opacity: 1; color: var(--accent-gold); transform: scale(1.2); }
+  .song-play-btn.playing { opacity: 1; color: var(--accent-gold); animation: pulse 1s ease infinite; }
+
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+  .song-remove-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--soft-ink);
+    font-size: 16px;
+    opacity: 0.3;
+    transition: all 0.2s;
+    padding: 4px;
+  }
+  .song-remove-btn:hover { opacity: 0.8; color: #c44; }
+
+  .song-count-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--tape-beige);
+    border: 1.5px solid var(--tape-brown);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--soft-ink);
+    margin-bottom: 16px;
+  }
+
+  /* Audio Player */
+  .mini-player {
+    background: var(--ink);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: none;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    animation: playerIn 0.4s ease;
+  }
+
+  @keyframes playerIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .mini-player.visible { display: flex; }
+
+  .player-art {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .player-art img { width: 100%; height: 100%; object-fit: cover; }
+
+  .player-info { flex: 1; min-width: 0; }
+  .player-title { font-size: 11px; font-weight: 500; color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player-artist { font-size: 9px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  .player-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--accent-gold);
+    width: 0%;
+    border-radius: 1px;
+    transition: width 0.5s linear;
+  }
+
+  .player-controls { display: flex; gap: 8px; align-items: center; }
+
+  .ctrl-btn {
+    background: none;
+    border: none;
+    color: var(--cream);
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    padding: 2px;
+  }
+  .ctrl-btn:hover { opacity: 1; }
+  .ctrl-btn.main { font-size: 22px; opacity: 1; }
+
+  /* ── STEP 3: MESSAGE ── */
+  .message-card {
+    background: var(--warm-white);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 8px 30px var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .message-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--tape-brown), var(--accent-gold), var(--dusty-blue));
+  }
+
+  .message-to {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--soft-ink);
+    opacity: 0.5;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .to-input {
+    width: 100%;
+    background: none;
+    border: none;
+    border-bottom: 1.5px solid rgba(196, 168, 130, 0.4);
+    padding: 6px 0;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink);
+    outline: none;
+    margin-bottom: 20px;
+    transition: border-color 0.3s;
+  }
+  .to-input:focus { border-color: var(--tape-brown); }
+  .to-input::placeholder { opacity: 0.35; }
+
+  .message-textarea {
+    width: 100%;
+    min-height: 160px;
+    background: none;
+    border: none;
+    resize: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 2.2;
+    color: var(--ink);
+    outline: none;
+    background-image: repeating-linear-gradient(
+      transparent,
+      transparent calc(2.2em - 1px),
+      rgba(196, 168, 130, 0.25) calc(2.2em - 1px),
+      rgba(196, 168, 130, 0.25) 2.2em
+    );
+  }
+
+  .message-textarea::placeholder { color: var(--soft-ink); opacity: 0.35; }
+
+  .char-count {
+    text-align: right;
+    font-size: 10px;
+    color: var(--soft-ink);
+    opacity: 0.4;
+    margin-top: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* ── STEP 4: PREVIEW ── */
+  .final-tape {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto 36px;
+    display: block;
+  }
+
+  .final-tape-body {
+    width: 100%;
+    padding-bottom: 44%;
+    border-radius: 14px;
+    border: 2.5px solid var(--tape-brown);
+    position: relative;
+    box-shadow: 0 20px 60px var(--shadow);
+    transition: all 0.5s ease;
+    overflow: hidden;
+  }
+
+  .final-tape-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .final-stickers {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 26px;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2));
+    display: flex;
+    gap: 6px;
+  }
+
+  .final-label {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--tape-dark);
+    opacity: 0.8;
+    text-align: center;
+  }
+
+  .final-window {
+    width: 74%;
+    height: 65%;
+    background: rgba(255,255,255,0.18);
+    border-radius: 8px;
+    border: 1.5px solid rgba(196, 168, 130, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    backdrop-filter: blur(2px);
+  }
+
+  .preview-message-card {
+    background: var(--warm-white);
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 16px var(--shadow);
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .preview-to { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--soft-ink); opacity: 0.5; text-transform: uppercase; margin-bottom: 4px; }
+  .preview-recipient { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 18px; color: var(--ink); margin-bottom: 10px; border-bottom: 1px solid rgba(196,168,130,0.2); padding-bottom: 10px; }
+  .preview-msg { font-family: 'DM Mono', monospace; font-size: 12px; line-height: 1.9; color: var(--soft-ink); }
+
+  .preview-songs { display: flex; flex-direction: column; gap: 8px; }
+
+  .preview-song-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--warm-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: all 0.2s ease;
+  }
+
+  .prev-song-num { font-size: 9px; color: var(--soft-ink); opacity: 0.4; width: 14px; }
+  .prev-song-art { width: 34px; height: 34px; border-radius: 4px; background: linear-gradient(135deg, var(--dusty-blue), var(--blush)); overflow: hidden; }
+  .prev-song-art img { width: 100%; height: 100%; object-fit: cover; }
+  .prev-song-title { flex: 1; font-size: 11px; font-weight: 500; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prev-song-artist { font-size: 10px; color: var(--soft-ink); opacity: 0.5; white-space: nowrap; }
+
+  /* Nav buttons */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 36px;
+    gap: 16px;
+  }
+
+  .btn-back {
+    background: transparent;
+    border: 2px solid var(--tape-brown);
+    color: var(--soft-ink);
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn-back:hover { background: var(--tape-beige); }
+
+  .btn-next {
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    color: var(--cream);
+    padding: 14px 40px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+    max-width: 260px;
+  }
+  .btn-next::after {
+    content: '→';
+    margin-left: 8px;
+    transition: transform 0.3s;
+    display: inline-block;
+  }
+  .btn-next:hover { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--ink); }
+  .btn-next:hover::after { transform: translateX(4px); }
+
+  .btn-send {
+    background: linear-gradient(135deg, var(--ink) 0%, #3a2a1a 100%);
+    border: none;
+    color: var(--cream);
+    padding: 18px 48px;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    flex: 1;
+    max-width: 300px;
+  }
+  .btn-send:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.25); }
+
+  /* ── SHARE OVERLAY ── */
+  #share-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 20, 16, 0.85);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+  }
+  #share-overlay.visible { display: flex; }
+
+  .share-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 48px 40px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: shareIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    position: relative;
+  }
+
+  @keyframes shareIn {
+    from { opacity: 0; transform: scale(0.8) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .share-tape-icon { font-size: 64px; margin-bottom: 20px; animation: floatTape 3s ease-in-out infinite; display: block; }
+
+  .share-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+
+  .share-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--soft-ink);
+    opacity: 0.6;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .share-link {
+    background: var(--tape-beige);
+    border: 1.5px dashed var(--tape-brown);
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--soft-ink);
+    word-break: break-all;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: background 0.2s;
+    user-select: all;
+  }
+  .share-link:hover { background: var(--soft-blue); }
+
+  .share-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .share-btn {
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+  }
+
+  .share-btn.primary { background: var(--ink); color: var(--cream); }
+  .share-btn.primary:hover { background: var(--accent-gold); color: var(--ink); }
+  .share-btn.secondary { background: transparent; border: 2px solid var(--tape-brown); color: var(--soft-ink); }
+  .share-btn.secondary:hover { background: var(--tape-beige); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--tape-brown); border-radius: 2px; opacity: 0.5; }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 32px;
+    color: var(--soft-ink);
+    opacity: 0.4;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .empty-state .empty-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+
+  /* Loading spinner */
+  .loading-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .loading-dots span {
+    width: 7px; height: 7px;
+    background: var(--tape-brown);
+    border-radius: 50%;
+    animation: dot-bounce 1.2s ease-in-out infinite;
+    opacity: 0.5;
+  }
+  .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dot-bounce {
+    0%, 100% { transform: translateY(0); opacity: 0.3; }
+    50% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  .hidden { display: none !important; }
+
+  /* Tape colors */
+  .tape-color-0 { background: linear-gradient(135deg, #e8ddd0 0%, #d4c8b8 100%); }
+  .tape-color-1 { background: linear-gradient(135deg, #b8c9d9 0%, #8aafc8 100%); }
+  .tape-color-2 { background: linear-gradient(135deg, #d4c8e8 0%, #b8a8d4 100%); }
+  .tape-color-3 { background: linear-gradient(135deg, #c8d5c0 0%, #a8c098 100%); }
+  .tape-color-4 { background: linear-gradient(135deg, #e8c4b8 0%, #d4a090 100%); }
+  .tape-color-5 { background: linear-gradient(135deg, #f0e0a8 0%, #d8c480 100%); }
+  .tape-color-6 { background: linear-gradient(135deg, #2c2018 0%, #1a1008 100%); }
+
+  .preview-song-row:hover { background: rgba(200,169,110,0.1); transform: translateX(3px); }
+
+  @media (max-width: 480px) {
+    .app-header { padding: 20px 20px 0; }
+    .step-page { padding: 28px 18px 70px; }
+    .nav-row { flex-wrap: wrap; }
+    .btn-next, .btn-send { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── LANDING ── -->
+<div id="landing">
+  <div class="landing-tape">
+    <span class="tape-sticker">🌸</span>
+    <span class="tape-sticker">✶</span>
+    <div class="tape-window">
+      <div class="reel">
+        <div class="reel-spoke" style="transform:translate(-50%,-100%) rotate(0deg)"></div>
+        <div class="reel-spoke" style="transform:translate(-50%,-100%) rotate(120deg)"></div>
+        <div class="reel-spoke" style="transform:translate(-50%,-100%) rotate(240deg)"></div>
+      </div>
+      <div class="reel">
+        <div class="reel-spoke" style="transform:translate(-50%,-100%) rotate(0deg)"></div>
+        <div class="reel-spoke" style="transform:translate(-50%,-100%) rotate(120deg)"></div>
+        <div class="reel-spoke" style="transform:translate(-50%,-100%) rotate(240deg)"></div>
+      </div>
+    </div>
+    <div class="tape-label">SIDE A · 90 MIN</div>
+  </div>
+  <h1 class="landing-title">tangled</h1>
+  <p class="landing-sub">make something they'll keep forever</p>
+  <button class="btn-start" onclick="startApp()"><span>make a tape ✦</span></button>
+</div>
+
+<!-- ── APP ── -->
+<div id="app">
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <div class="app-header">
+    <div class="app-logo" onclick="goLanding()">tangled</div>
+    <div class="step-indicators">
+      <div class="step-dot active" onclick="goToStep(1)" id="dot-1"></div>
+      <div class="step-dot" onclick="goToStep(2)" id="dot-2"></div>
+      <div class="step-dot" onclick="goToStep(3)" id="dot-3"></div>
+      <div class="step-dot" onclick="goToStep(4)" id="dot-4"></div>
+    </div>
+  </div>
+
+  <!-- Step 1: Design -->
+  <div class="step-page active" id="step-1">
+    <div class="step-label">step one</div>
+    <h2 class="step-title">design your tape 🌿</h2>
+
+    <div class="tape-preview" id="preview-1">
+      <div class="tape-body" id="tape-body-preview">
+        <div class="tape-bg tape-color-0" id="tape-bg-preview"></div>
+        <div class="tape-window-preview">
+          <div class="reel-small"></div>
+          <div class="tape-label-preview" id="tape-label-preview-text">Side A</div>
+          <div class="reel-small right-reel"></div>
+        </div>
+        <div class="stickers-display" id="stickers-display-1"></div>
+      </div>
+    </div>
+
+    <div class="design-section-title">tape name</div>
+    <input type="text" class="tape-name-input" id="tape-name" placeholder="give it a name…" maxlength="30" oninput="updateTapeName(this.value)">
+
+    <div class="design-section-title" style="margin-top:24px;">tape color</div>
+    <div class="color-palette">
+      <div class="color-swatch tape-color-0 selected" onclick="selectColor(0)" style="width:44px;height:44px;border-radius:50%;"></div>
+      <div class="color-swatch tape-color-1" onclick="selectColor(1)" style="width:44px;height:44px;border-radius:50%;"></div>
+      <div class="color-swatch tape-color-2" onclick="selectColor(2)" style="width:44px;height:44px;border-radius:50%;"></div>
+      <div class="color-swatch tape-color-3" onclick="selectColor(3)" style="width:44px;height:44px;border-radius:50%;"></div>
+      <div class="color-swatch tape-color-4" onclick="selectColor(4)" style="width:44px;height:44px;border-radius:50%;"></div>
+      <div class="color-swatch tape-color-5" onclick="selectColor(5)" style="width:44px;height:44px;border-radius:50%;"></div>
+      <div class="color-swatch tape-color-6" onclick="selectColor(6)" style="width:44px;height:44px;border-radius:50%;"></div>
+    </div>
+
+    <div class="design-section-title" style="margin-top:24px;">stickers (pick up to 3)</div>
+    <div class="sticker-grid" id="sticker-grid">
+      <div class="sticker-option" onclick="toggleSticker('🌸')">🌸</div>
+      <div class="sticker-option" onclick="toggleSticker('✶')">✶</div>
+      <div class="sticker-option" onclick="toggleSticker('🌿')">🌿</div>
+      <div class="sticker-option" onclick="toggleSticker('☁️')">☁️</div>
+      <div class="sticker-option" onclick="toggleSticker('🦋')">🦋</div>
+      <div class="sticker-option" onclick="toggleSticker('⭐')">⭐</div>
+      <div class="sticker-option" onclick="toggleSticker('🌙')">🌙</div>
+      <div class="sticker-option" onclick="toggleSticker('🎞️')">🎞️</div>
+      <div class="sticker-option" onclick="toggleSticker('💌')">💌</div>
+      <div class="sticker-option" onclick="toggleSticker('🫧')">🫧</div>
+      <div class="sticker-option" onclick="toggleSticker('🌻')">🌻</div>
+      <div class="sticker-option" onclick="toggleSticker('✦')">✦</div>
+    </div>
+
+    <div class="nav-row">
+      <div></div>
+      <button class="btn-next" onclick="goToStep(2)">add songs</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Songs -->
+  <div class="step-page" id="step-2">
+    <div class="step-label">step two</div>
+    <h2 class="step-title">add your songs 🎵</h2>
+
+    <div class="tape-preview" style="height:180px;" id="preview-2">
+      <div class="tape-body" id="tape-body-preview-2">
+        <div class="tape-bg" id="tape-bg-preview-2"></div>
+        <div class="tape-window-preview">
+          <div class="reel-small"></div>
+          <div class="tape-label-preview" id="tape-label-2-text">Side A</div>
+          <div class="reel-small right-reel"></div>
+        </div>
+        <div class="stickers-display" id="stickers-display-2"></div>
+      </div>
+    </div>
+
+    <!-- Mini Player -->
+    <div class="mini-player" id="mini-player">
+      <div class="player-art" id="player-art">♪</div>
+      <div class="player-info">
+        <div class="player-title" id="player-title">—</div>
+        <div class="player-artist" id="player-artist">—</div>
+      </div>
+      <div class="player-controls">
+        <button class="ctrl-btn main" id="player-toggle" onclick="togglePlayback()">⏸</button>
+      </div>
+    </div>
+
+    <div id="song-count-display" class="song-count-badge hidden">
+      <span>♫</span>
+      <span id="song-count-text">0 / 8 songs</span>
+    </div>
+    <div id="songs-needed-hint" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--tape-brown);opacity:0.8;margin-bottom:14px;text-transform:uppercase;display:none;">
+      ✦ add at least 3 songs to continue
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+      <input
+        type="text"
+        class="search-input"
+        id="song-search"
+        placeholder="search for a song…"
+        oninput="onSearchInput(this.value)"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="search-results" id="search-results">
+      <div class="loading-dots" id="search-loading" style="display:none;">
+        <span></span><span></span><span></span>
+      </div>
+      <div id="results-list"></div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div class="song-list" id="song-list">
+        <div class="empty-state" id="song-empty">
+          <span class="empty-icon">🎞️</span>
+          search for songs to add to your tape
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden audio element -->
+    <audio id="audio-player" preload="none"></audio>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goToStep(1)">← back</button>
+      <button class="btn-next" onclick="requireSongs()">write a note</button>
+    </div>
+  </div>
+
+  <!-- Step 3: Message -->
+  <div class="step-page" id="step-3">
+    <div class="step-label">step three</div>
+    <h2 class="step-title">add a little note 📝</h2>
+
+    <div class="message-card">
+      <div class="message-to">to</div>
+      <input type="text" class="to-input" id="recipient-name" placeholder="someone special…" maxlength="40">
+      <textarea
+        class="message-textarea"
+        id="message-text"
+        placeholder="write something from the heart…"
+        maxlength="400"
+        oninput="updateCharCount()"
+      ></textarea>
+      <div class="char-count"><span id="char-count">0</span> / 400</div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goToStep(2)">← back</button>
+      <button class="btn-next" onclick="goToStep(4)">preview</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Preview -->
+  <div class="step-page" id="step-4">
+    <div class="step-label">step four</div>
+    <h2 class="step-title">share with someone special 💌</h2>
+
+    <div class="final-tape" id="final-tape-preview">
+      <div class="final-tape-body" id="final-tape-body">
+        <div class="final-tape-inner">
+          <div class="final-window">
+            <div class="reel-small"></div>
+            <div class="final-label" id="final-tape-label">Side A</div>
+            <div class="reel-small right-reel"></div>
+          </div>
+        </div>
+        <div class="final-stickers" id="final-stickers-display"></div>
+      </div>
+    </div>
+
+    <div class="preview-message-card" id="preview-msg-card" style="display:none;">
+      <div class="preview-to">for</div>
+      <div class="preview-recipient" id="preview-recipient"></div>
+      <div class="preview-msg" id="preview-message"></div>
+    </div>
+
+    <div style="margin-bottom:12px; font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--soft-ink); opacity:0.5; text-transform:uppercase;">tracklist — play all</div>
+
+    <!-- Full Tape Player for Step 4 -->
+    <div id="tape-player-wrap" style="margin-bottom:24px;">
+      <!-- Animated tape visual tied to playback -->
+      <div id="full-player" style="background:var(--ink);border-radius:16px;padding:20px 22px;box-shadow:0 12px 40px rgba(0,0,0,0.25);margin-bottom:16px;">
+        <!-- Now playing info -->
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+          <div id="fp-art" style="width:50px;height:50px;border-radius:8px;background:linear-gradient(135deg,var(--dusty-blue),var(--blush));flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:20px;"></div>
+          <div style="flex:1;min-width:0;">
+            <div id="fp-title" style="font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div>
+            <div id="fp-artist" style="font-size:10px;color:rgba(255,255,255,0.45);margin-top:3px;">—</div>
+          </div>
+          <div id="fp-index" style="font-family:'DM Mono',monospace;font-size:10px;color:rgba(255,255,255,0.3);flex-shrink:0;">1 / 3</div>
+        </div>
+        <!-- Progress bar -->
+        <div id="fp-prog-track" style="height:3px;background:rgba(255,255,255,0.1);border-radius:2px;margin-bottom:16px;cursor:pointer;" onclick="seekAudio(event)">
+          <div id="fp-prog-fill" style="height:100%;width:0%;background:linear-gradient(90deg,var(--tape-brown),var(--accent-gold));border-radius:2px;transition:width 0.4s linear;"></div>
+        </div>
+        <!-- Controls -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:20px;">
+          <button onclick="fpPrev()" style="background:none;border:none;color:rgba(255,255,255,0.55);font-size:20px;cursor:pointer;transition:all 0.2s;padding:6px;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">⏮</button>
+          <button id="fp-playbtn" onclick="fpToggle()" style="background:var(--accent-gold);border:none;color:var(--ink);font-size:22px;cursor:pointer;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(200,169,110,0.4);transition:all 0.2s;flex-shrink:0;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">▷</button>
+          <button onclick="fpNext()" style="background:none;border:none;color:rgba(255,255,255,0.55);font-size:20px;cursor:pointer;transition:all 0.2s;padding:6px;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.55)'">⏭</button>
+        </div>
+        <!-- Tape reels spin animation -->
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;opacity:0.25;">
+          <div id="reel-left-fp" style="width:18px;height:18px;border-radius:50%;border:1.5px solid var(--tape-brown);"></div>
+          <div style="flex:1;height:1px;background:var(--tape-brown);opacity:0.4;"></div>
+          <div id="reel-right-fp" style="width:18px;height:18px;border-radius:50%;border:1.5px solid var(--tape-brown);"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-songs" id="preview-songs-list"></div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goToStep(3)">← back</button>
+      <button class="btn-send" onclick="showShare()">send the tape ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SHARE OVERLAY ── -->
+<div id="share-overlay">
+  <div class="share-card">
+    <span class="share-tape-icon">📼</span>
+    <h2 class="share-title">it's ready.</h2>
+    <p class="share-sub">your tape has been made</p>
+    <div class="share-link" id="share-link-display" onclick="copyLink()">
+      tangled.app/tape/yourname-xxxxxx · click to copy
+    </div>
+    <div class="share-actions">
+      <button class="share-btn primary" onclick="copyLink()">copy link</button>
+      <button class="share-btn secondary" onclick="closeShare()">keep editing</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──
+const state = {
+  step: 1,
+  color: 0,
+  stickers: [],
+  tapeName: '',
+  songs: [],
+  recipient: '',
+  message: '',
+  playingIndex: -1,
+  isPlaying: false,
+  searchTimeout: null,
+  currentTrackUrl: null
+};
+
+const audio = document.getElementById('audio-player');
+
+// ── NAVIGATION ──
+function startApp() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  goToStep(1);
+}
+
+function goLanding() {
+  document.getElementById('landing').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
+
+function goToStep(n) {
+  if (n < 1 || n > 4) return;
+  document.querySelectorAll('.step-page').forEach(p => p.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+
+  for (let i = 1; i <= 4; i++) {
+    const dot = document.getElementById('dot-' + i);
+    dot.classList.remove('active', 'done');
+    if (i === n) dot.classList.add('active');
+    else if (i < n) dot.classList.add('done');
+  }
+
+  document.getElementById('progress-bar').style.width = ((n / 4) * 100) + '%';
+  state.step = n;
+  // Stop full player if leaving step 4
+  if (n !== 4 && fp.playing) {
+    audio.pause();
+    fp.playing = false;
+    stopReelSpin();
+  }
+  syncPreviews();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── DESIGN ──
+function selectColor(idx) {
+  state.color = idx;
+  document.querySelectorAll('.color-swatch').forEach((s, i) => {
+    s.classList.toggle('selected', i === idx);
+  });
+  syncPreviews();
+}
+
+function toggleSticker(emoji) {
+  const idx = state.stickers.indexOf(emoji);
+  if (idx > -1) {
+    state.stickers.splice(idx, 1);
+  } else {
+    if (state.stickers.length >= 3) return;
+    state.stickers.push(emoji);
+  }
+  document.querySelectorAll('.sticker-option').forEach(el => {
+    el.classList.toggle('selected', state.stickers.includes(el.textContent));
+  });
+  syncPreviews();
+}
+
+function updateTapeName(val) {
+  state.tapeName = val;
+  document.getElementById('tape-label-preview-text').textContent = val || 'Side A';
+  document.getElementById('tape-label-2-text').textContent = val || 'Side A';
+  document.getElementById('final-tape-label').textContent = val || 'Side A';
+}
+
+function syncPreviews() {
+  // Update color on all previews
+  ['tape-bg-preview', 'tape-bg-preview-2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.className = 'tape-bg tape-color-' + state.color;
+    }
+  });
+  const finalBody = document.getElementById('final-tape-body');
+  if (finalBody) {
+    finalBody.className = 'final-tape-body tape-color-' + state.color;
+  }
+
+  // Stickers
+  ['stickers-display-1', 'stickers-display-2', 'final-stickers-display'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = state.stickers.join(' ');
+  });
+
+  // Tape name
+  const name = state.tapeName || 'Side A';
+  ['tape-label-preview-text', 'tape-label-2-text', 'final-tape-label'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = name;
+  });
+
+  // Step 4 preview
+  if (state.step === 4) buildFinalPreview();
+}
+
+function buildFinalPreview() {
+  const recipient = document.getElementById('recipient-name')?.value || '';
+  const message = document.getElementById('message-text')?.value || '';
+  state.recipient = recipient;
+  state.message = message;
+
+  const msgCard = document.getElementById('preview-msg-card');
+  if (recipient || message) {
+    msgCard.style.display = 'block';
+    document.getElementById('preview-recipient').textContent = recipient || '—';
+    document.getElementById('preview-message').textContent = message || '';
+  } else {
+    msgCard.style.display = 'none';
+  }
+
+  const songsList = document.getElementById('preview-songs-list');
+  if (state.songs.length === 0) {
+    songsList.innerHTML = '<div class="empty-state"><span class="empty-icon">🎞️</span>no songs yet</div>';
+  } else {
+    songsList.innerHTML = state.songs.map((s, i) => `
+      <div class="preview-song-row" id="psong-${i}" onclick="fpPlayIndex(${i})" style="cursor:pointer;">
+        <div class="prev-song-num">${i + 1}</div>
+        <div class="prev-song-art">${s.art ? `<img src="${s.art}" alt="">` : '♫'}</div>
+        <div style="flex:1; min-width:0;">
+          <div class="prev-song-title">${escHtml(s.title)}</div>
+          <div class="prev-song-artist">${escHtml(s.artist)}</div>
+        </div>
+        <div id="psong-indicator-${i}" style="font-size:14px;color:var(--accent-gold);opacity:0;transition:opacity 0.3s;flex-shrink:0;padding-left:8px;">♫</div>
+      </div>
+    `).join('');
+  }
+
+  // Init the full player with first song
+  fpInit();
+}
+
+// ── FULL TAPE PLAYER (Step 4) ──
+const fp = {
+  idx: 0,
+  playing: false,
+  reelAnim: null
+};
+
+function fpInit() {
+  fp.idx = 0;
+  fp.playing = false;
+  audio.pause();
+  audio.src = '';
+  fpRenderCurrent();
+  document.getElementById('fp-prog-fill').style.width = '0%';
+  document.getElementById('fp-playbtn').textContent = '▷';
+  stopReelSpin();
+}
+
+function fpRenderCurrent() {
+  const song = state.songs[fp.idx];
+  if (!song) return;
+  const art = document.getElementById('fp-art');
+  const title = document.getElementById('fp-title');
+  const artist = document.getElementById('fp-artist');
+  const idx = document.getElementById('fp-index');
+  title.textContent = song.title;
+  artist.textContent = song.artist;
+  idx.textContent = `${fp.idx + 1} / ${state.songs.length}`;
+  if (song.art) {
+    art.innerHTML = `<img src="${song.art}" alt="" style="width:100%;height:100%;object-fit:cover;">`;
+  } else {
+    art.textContent = '♫';
+  }
+  // Highlight active row
+  state.songs.forEach((_, i) => {
+    const row = document.getElementById('psong-' + i);
+    const ind = document.getElementById('psong-indicator-' + i);
+    if (row) row.style.background = i === fp.idx ? 'rgba(200,169,110,0.12)' : '';
+    if (ind) ind.style.opacity = (i === fp.idx && fp.playing) ? '1' : '0';
+  });
+}
+
+function fpToggle() {
+  if (!state.songs.length) return;
+  if (fp.playing) {
+    audio.pause();
+    fp.playing = false;
+    document.getElementById('fp-playbtn').textContent = '▷';
+    stopReelSpin();
+    // dim indicator
+    const ind = document.getElementById('psong-indicator-' + fp.idx);
+    if (ind) ind.style.opacity = '0';
+  } else {
+    fpPlayIndex(fp.idx);
+  }
+}
+
+function fpPlayIndex(idx) {
+  fp.idx = idx;
+  const song = state.songs[idx];
+  if (!song) return;
+  fpRenderCurrent();
+  if (!song.preview) {
+    fp.playing = false;
+    document.getElementById('fp-playbtn').textContent = '▷';
+    stopReelSpin();
+    return;
+  }
+  audio.src = song.preview;
+  audio.play();
+  fp.playing = true;
+  document.getElementById('fp-playbtn').textContent = '⏸';
+  startReelSpin();
+  // Show playing indicator
+  state.songs.forEach((_, i) => {
+    const ind = document.getElementById('psong-indicator-' + i);
+    if (ind) ind.style.opacity = i === idx ? '1' : '0';
+  });
+
+  audio.ontimeupdate = () => {
+    if (audio.duration) {
+      document.getElementById('fp-prog-fill').style.width = ((audio.currentTime / audio.duration) * 100) + '%';
+    }
+  };
+  audio.onended = () => {
+    // auto-advance
+    if (fp.idx < state.songs.length - 1) {
+      fpPlayIndex(fp.idx + 1);
+    } else {
+      fp.playing = false;
+      fp.idx = 0;
+      document.getElementById('fp-playbtn').textContent = '▷';
+      document.getElementById('fp-prog-fill').style.width = '0%';
+      stopReelSpin();
+      fpRenderCurrent();
+    }
+  };
+}
+
+function fpNext() {
+  if (fp.idx < state.songs.length - 1) fpPlayIndex(fp.idx + 1);
+}
+
+function fpPrev() {
+  if (fp.idx > 0) fpPlayIndex(fp.idx - 1);
+  else { audio.currentTime = 0; }
+}
+
+function seekAudio(e) {
+  if (!audio.duration) return;
+  const track = document.getElementById('fp-prog-track');
+  const rect = track.getBoundingClientRect();
+  const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  audio.currentTime = pct * audio.duration;
+}
+
+function startReelSpin() {
+  stopReelSpin();
+  let deg = 0;
+  fp.reelAnim = setInterval(() => {
+    deg += 4;
+    const l = document.getElementById('reel-left-fp');
+    const r = document.getElementById('reel-right-fp');
+    if (l) l.style.transform = `rotate(${deg}deg)`;
+    if (r) r.style.transform = `rotate(${-deg}deg)`;
+  }, 30);
+}
+
+function stopReelSpin() {
+  if (fp.reelAnim) clearInterval(fp.reelAnim);
+  fp.reelAnim = null;
+}
+
+// ── SONG SEARCH (iTunes/Apple Music) ──
+let lastQuery = '';
+
+function onSearchInput(val) {
+  clearTimeout(state.searchTimeout);
+  const trimmed = val.trim();
+  if (!trimmed) {
+    closeSearchResults();
+    return;
+  }
+  if (trimmed === lastQuery) return;
+  showSearchResults();
+  showSearchLoading(true);
+  state.searchTimeout = setTimeout(() => searchSongs(trimmed), 400);
+}
+
+async function searchSongs(query) {
+  lastQuery = query;
+  try {
+    const url = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&entity=song&limit=12`;
+    const res = await fetch(url);
+    const data = await res.json();
+    renderResults(data.results || [], query);
+  } catch(e) {
+    renderResults([], query);
+  }
+}
+
+function renderResults(results, query) {
+  showSearchLoading(false);
+  const list = document.getElementById('results-list');
+  if (!results.length) {
+    list.innerHTML = `<div class="empty-state" style="padding:20px;">no results for "${escHtml(query)}"</div>`;
+    return;
+  }
+  list.innerHTML = results.map(r => {
+    const alreadyAdded = state.songs.some(s => s.id === r.trackId);
+    return `
+      <div class="search-result-item" onclick="addSong(${JSON.stringify({
+        id: r.trackId,
+        title: r.trackName,
+        artist: r.artistName,
+        art: r.artworkUrl60?.replace('60x60', '300x300') || '',
+        preview: r.previewUrl || '',
+        album: r.collectionName || ''
+      }).replace(/"/g, '&quot;')})">
+        <div class="result-art">
+          ${r.artworkUrl60 ? `<img src="${r.artworkUrl60}" alt="" loading="lazy">` : '♫'}
+        </div>
+        <div class="result-info">
+          <div class="result-title">${escHtml(r.trackName)}</div>
+          <div class="result-artist">${escHtml(r.artistName)} · ${escHtml(r.collectionName || '')}</div>
+        </div>
+        <button class="result-add-btn" onclick="event.stopPropagation(); addSong(${JSON.stringify({
+          id: r.trackId,
+          title: r.trackName,
+          artist: r.artistName,
+          art: r.artworkUrl60?.replace('60x60', '300x300') || '',
+          preview: r.previewUrl || '',
+          album: r.collectionName || ''
+        }).replace(/"/g, '&quot;')})">
+          ${alreadyAdded ? '✓ added' : '+ add'}
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+function addSong(song) {
+  if (typeof song === 'string') song = JSON.parse(song);
+  if (state.songs.length >= 8) {
+    const hint = document.getElementById('songs-needed-hint');
+    hint.style.display = 'block';
+    hint.textContent = '✦ tapes hold up to 8 songs — that\'s a full side!';
+    return;
+  }
+  if (state.songs.some(s => s.id === song.id)) {
+    playPreview(song);
+    return;
+  }
+  state.songs.push(song);
+  closeSearchResults();
+  document.getElementById('song-search').value = '';
+  lastQuery = '';
+  renderSongList();
+  updateSongCount();
+  playPreview(song);
+}
+
+function removeSong(idx) {
+  if (state.playingIndex === idx) stopPlayback();
+  state.songs.splice(idx, 1);
+  if (state.playingIndex >= state.songs.length) state.playingIndex = -1;
+  renderSongList();
+  updateSongCount();
+}
+
+function renderSongList() {
+  const list = document.getElementById('song-list');
+  const empty = document.getElementById('song-empty');
+  if (state.songs.length === 0) {
+    list.innerHTML = '';
+    empty && list.appendChild(empty);
+    document.getElementById('song-empty').style.display = '';
+    return;
+  }
+  document.getElementById('song-empty').style.display = 'none';
+  list.innerHTML = state.songs.map((s, i) => `
+    <div class="song-item" id="song-item-${i}">
+      <div class="song-num">${i + 1}</div>
+      <div class="song-art">${s.art ? `<img src="${s.art}" alt="" loading="lazy">` : '♫'}</div>
+      <div class="song-info">
+        <div class="song-title">${escHtml(s.title)}</div>
+        <div class="song-artist">${escHtml(s.artist)}</div>
+      </div>
+      <button class="song-play-btn ${state.playingIndex === i && state.isPlaying ? 'playing' : ''}"
+        onclick="toggleSongPlay(${i})">${state.playingIndex === i && state.isPlaying ? '⏸' : '▷'}</button>
+      <button class="song-remove-btn" onclick="removeSong(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function updateSongCount() {
+  const badge = document.getElementById('song-count-display');
+  const text = document.getElementById('song-count-text');
+  const hint = document.getElementById('songs-needed-hint');
+  if (state.songs.length > 0) {
+    badge.classList.remove('hidden');
+    text.textContent = `${state.songs.length} / 8 songs`;
+    hint.style.display = state.songs.length < 3 ? 'block' : 'none';
+  } else {
+    badge.classList.add('hidden');
+    hint.style.display = 'none';
+  }
+}
+
+function requireSongs() {
+  if (state.songs.length < 3) {
+    const hint = document.getElementById('songs-needed-hint');
+    hint.style.display = 'block';
+    hint.style.animation = 'none';
+    hint.offsetHeight; // reflow
+    hint.style.animation = 'songIn 0.4s ease both';
+    hint.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  goToStep(3);
+}
+
+// ── PLAYBACK ──
+function playPreview(song) {
+  if (!song.preview) {
+    showMiniPlayer(song, false);
+    return;
+  }
+  audio.src = song.preview;
+  audio.play();
+  state.isPlaying = true;
+  state.playingIndex = state.songs.indexOf(song);
+  showMiniPlayer(song, true);
+  renderSongList();
+
+  audio.onended = () => {
+    state.isPlaying = false;
+    document.getElementById('player-toggle').textContent = '▷';
+    renderSongList();
+  };
+}
+
+function toggleSongPlay(idx) {
+  const song = state.songs[idx];
+  if (state.playingIndex === idx && state.isPlaying) {
+    audio.pause();
+    state.isPlaying = false;
+    document.getElementById('player-toggle').textContent = '▷';
+    renderSongList();
+  } else {
+    state.playingIndex = idx;
+    playPreview(song);
+  }
+}
+
+function togglePlayback() {
+  if (state.isPlaying) {
+    audio.pause();
+    state.isPlaying = false;
+    document.getElementById('player-toggle').textContent = '▷';
+    renderSongList();
+  } else {
+    audio.play();
+    state.isPlaying = true;
+    document.getElementById('player-toggle').textContent = '⏸';
+    renderSongList();
+  }
+}
+
+function stopPlayback() {
+  audio.pause();
+  audio.src = '';
+  state.isPlaying = false;
+  state.playingIndex = -1;
+  document.getElementById('mini-player').classList.remove('visible');
+}
+
+function showMiniPlayer(song, playing) {
+  const player = document.getElementById('mini-player');
+  player.classList.add('visible');
+  document.getElementById('player-title').textContent = song.title;
+  document.getElementById('player-artist').textContent = song.artist;
+  const art = document.getElementById('player-art');
+  if (song.art) {
+    art.innerHTML = `<img src="${song.art}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">`;
+  } else {
+    art.textContent = '♪';
+  }
+  document.getElementById('player-toggle').textContent = playing ? '⏸' : '▷';
+}
+
+// ── SEARCH UI ──
+function showSearchResults() {
+  document.getElementById('search-results').classList.add('visible');
+}
+function closeSearchResults() {
+  document.getElementById('search-results').classList.remove('visible');
+  document.getElementById('results-list').innerHTML = '';
+}
+function showSearchLoading(show) {
+  document.getElementById('search-loading').style.display = show ? 'flex' : 'none';
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.search-box') && !e.target.closest('.search-results')) {
+    closeSearchResults();
+  }
+});
+
+// ── MESSAGE ──
+function updateCharCount() {
+  const val = document.getElementById('message-text').value;
+  document.getElementById('char-count').textContent = val.length;
+}
+
+// ── SHARE ──
+function showShare() {
+  const recipient = document.getElementById('recipient-name')?.value || 'someone';
+  const id = Math.random().toString(36).substr(2, 8);
+  const link = `tangled.app/tape/${recipient.toLowerCase().replace(/\s+/g,'-')}-${id}`;
+  document.getElementById('share-link-display').textContent = link;
+  document.getElementById('share-overlay').classList.add('visible');
+}
+
+function closeShare() {
+  document.getElementById('share-overlay').classList.remove('visible');
+}
+
+let copiedTimeout;
+function copyLink() {
+  const text = document.getElementById('share-link-display').textContent;
+  navigator.clipboard.writeText('https://' + text).catch(() => {});
+  const el = document.getElementById('share-link-display');
+  el.textContent = '✓ copied to clipboard!';
+  clearTimeout(copiedTimeout);
+  copiedTimeout = setTimeout(() => {
+    el.textContent = text;
+  }, 2000);
+}
+
+function escHtml(str) {
+  return String(str || '')
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
